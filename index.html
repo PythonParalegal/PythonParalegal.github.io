@@ -4,64 +4,748 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="13s_CLIlQcGb8ticxz1-UpcnbuZg3iZKFLOdsrlkTpY" />
-  <title>Stopnote — Offline Location Reminders for Android | Respondeo, LLC</title>
+  <title>Stopnote — Offline Location Reminders &amp; Checklists for Android</title>
+  <meta name="description" content="Private, offline-first location reminders and interactive checklists for Android. Get reliable Arrive &amp; Leave alerts, import Google Keep checklists, and chain your next errand stop with zero ads and zero subscriptions." />
+  <meta name="theme-color" content="#0B1516" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pythonparalegal.github.io/" />
+  <meta property="og:title" content="Stopnote — Offline Location Reminders for Android" />
+  <meta property="og:description" content="Arrive &amp; Leave geofence alerts with pinned notes, interactive checklists, Google Keep import, and 1-tap next-stop navigation. 100% offline, no ads, no subscriptions." />
+  <meta property="og:image" content="https://pythonparalegal.github.io/Stopnote/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stopnote — Offline Location Reminders for Android" />
+  <meta name="twitter:description" content="Arrive &amp; Leave geofence alerts with pinned notes, interactive checklists, and Google Keep import. 100% offline, no ads, no subscriptions." />
+  <meta name="twitter:image" content="https://pythonparalegal.github.io/Stopnote/assets/og-card.png" />
+
+  <link rel="icon" type="image/png" href="./Stopnote/assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="./Stopnote/assets/icon-512.png" />
+
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      --bg: #081213;
+      --bg-elev: #0f1f21;
+      --bg-card: rgba(16, 33, 35, 0.86);
+      --border: rgba(79, 209, 197, 0.18);
+      --border-strong: rgba(79, 209, 197, 0.38);
+      --teal: #4fd1c5;
+      --teal-bright: #5eead4;
+      --teal-dim: rgba(79, 209, 197, 0.14);
+      --amber: #fbbf24;
+      --amber-dim: rgba(251, 191, 36, 0.14);
+      --text: #f1f5f9;
+      --muted: #9fb3b5;
+      --subtle: #70888a;
+      --radius: 18px;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      max-width: 760px;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(45, 212, 191, 0.16), transparent 65%),
+        radial-gradient(700px 480px at 88% 8%, rgba(251, 191, 36, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { color: var(--teal-bright); }
+
+    .wrap {
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 2.5rem 1.25rem;
+      padding: 0 1.25rem;
     }
-    h1, h2 { line-height: 1.25; }
-    .subtitle { opacity: 0.85; font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 18, 19, 0.78);
+      border-bottom: 1px solid rgba(79, 209, 197, 0.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .nav-links .hide-sm { display: none; }
+      .nav-links { gap: 1rem; font-size: 0.9rem; }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.25rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 2.75rem 0 2.5rem;
+        gap: 2.25rem;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal-bright);
+      background: var(--teal-dim);
+      border: 1px solid rgba(79, 209, 197, 0.3);
+      margin-bottom: 1.2rem;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    h1 {
+      margin: 0 0 1.1rem;
+      font-size: clamp(2.15rem, 4.4vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    h1 span { color: var(--teal); }
+
+    .lead {
+      margin: 0 0 1.75rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.88rem 1.45rem;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4fd1c5, #2dd4bf);
+      color: #062122;
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: 0 10px 28px rgba(45, 212, 191, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      color: #04191a;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(45, 212, 191, 0.34);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.25rem;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 31, 33, 0.7);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      color: var(--teal-bright);
+      border-color: var(--teal);
+      background: rgba(79, 209, 197, 0.08);
+    }
+
+    .status-note {
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--subtle);
+    }
+
+    .status-note strong { color: var(--amber); font-weight: 600; }
+
+    .hero-shot {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-shot img {
+      width: min(310px, 100%);
+      height: auto;
+      border-radius: 24px;
+      border: 1px solid var(--border-strong);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(45, 212, 191, 0.14);
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .hero-shot img:hover { transform: translateY(-3px); }
+
+    /* Sections */
+    section { padding: 3.25rem 0; }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.45rem;
+    }
+
+    h2 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
+
     .card {
-      border: 1px solid rgba(128,128,128,0.3);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      margin: 1.5rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
     }
-    ul { padding-left: 1.25rem; }
-    li { margin-bottom: 0.45rem; }
-    .links a { margin-right: 1.25rem; font-weight: 600; }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--teal-dim);
+      color: var(--teal);
+      margin-bottom: 0.85rem;
+      font-size: 1.15rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Screenshots Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) {
+      .gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+      }
+      .shot-card { flex: 0 0 76%; scroll-snap-align: center; }
+    }
+
+    .shot-card {
+      margin: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0.65rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .shot-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+      cursor: zoom-in;
+    }
+
+    .shot-card figcaption {
+      padding: 0.65rem 0.35rem 0.25rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.pro {
+      border-color: rgba(251, 191, 36, 0.42);
+      background:
+        radial-gradient(400px 220px at 100% 0%, rgba(251, 191, 36, 0.1), transparent 65%),
+        var(--bg-card);
+    }
+
+    .price-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    .price-card .price-tag { background: var(--teal-dim); color: var(--teal); }
+    .price-card.pro .price-tag { background: var(--amber-dim); color: var(--amber); }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.25rem;
+    }
+
+    .price-amount span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-desc {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 1.55rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .price-card.pro .check-list li::before { color: var(--amber); }
+
+    /* Privacy Banner */
+    .privacy-box {
+      background: linear-gradient(135deg, rgba(16, 42, 44, 0.9), rgba(11, 24, 26, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .privacy-box p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 2.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(128,128,128,0.25);
+      margin-top: 2rem;
+      padding: 2.25rem 0 3rem;
+      border-top: 1px solid rgba(79, 209, 197, 0.12);
+      color: var(--subtle);
       font-size: 0.9rem;
-      opacity: 0.8;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-entity strong { color: var(--text); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 10, 11, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: min(92vw, 480px);
+      max-height: 90vh;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
     }
   </style>
 </head>
 <body>
-  <h1>Stopnote</h1>
-  <p class="subtitle">
-    Private, offline-first location reminders &amp; interactive checklists for Android,
-    published by <strong>Respondeo, LLC</strong>.
-  </p>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <img src="./Stopnote/assets/icon-512.png" alt="Stopnote app icon" width="36" height="36" />
+        <span>Stopnote</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#screenshots">Screenshots</a>
+        <a class="hide-sm" href="#pricing">Pricing</a>
+        <a href="./Stopnote/privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:admin@respondeohq.com">Support</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="card">
-    <h2>Highlights</h2>
-    <ul>
-      <li><strong>Battery-Friendly Geofencing:</strong> Uses Android's built-in <code>GeofencingClient</code> with zero continuous GPS polling.</li>
-      <li><strong>Arrive &amp; Leave Triggers:</strong> Get notified when you pull into a store or right as you head out the door.</li>
-      <li><strong>Pinned Notes &amp; Interactive Checklists:</strong> Keep context notes (gate codes, aisle numbers, parking tips) pinned right above checkable errand items.</li>
-      <li><strong>Chained Errand Stops:</strong> Jump straight to your next stop with 1-tap navigation from places, reminders, or arrival notifications.</li>
-      <li><strong>Persistent Notifications:</strong> Open your checklist without losing the alert from your status bar until you mark it done.</li>
-      <li><strong>100% Offline &amp; Ad-Free:</strong> No accounts, no ads, and no cloud location tracking.</li>
-    </ul>
-  </div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill">
+          <span class="dot" aria-hidden="true"></span>
+          100% Offline &middot; No Ads &middot; No Account
+        </div>
+        <h1>
+          Location reminders that show up <span>right when you arrive.</span>
+        </h1>
+        <p class="lead">
+          Missing Google Keep's location reminders? Stopnote pairs Android's battery-friendly native
+          geofencing with pinned context notes, interactive checklists, and 1-tap next-stop
+          navigation—stored strictly on your phone.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.respondeo.stopnote" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.3l-.1.1zm11.7 11.9-2.9-2.9v-.2l2.9-2.9.1.1 3.4 1.9c1 .6 1 1.5 0 2l-3.4 2-.1 0zm-2.8-2.8L4.9 19c.5.5 1.3.5 2.2 0l8.3-4.7-2.9-2.8zm0-2L15.4 6.7 7.1 2C6.2 1.5 5.4 1.5 4.9 2l7.6 7.5z"/>
+            </svg>
+            Google Play &middot; Launching Soon
+          </a>
+          <a class="btn-secondary" href="#screenshots">See Screenshots</a>
+        </div>
+        <p class="status-note">
+          <strong>Status:</strong> Currently in Google Play review &middot; Android 8.0+ &middot; Published by Respondeo, LLC
+        </p>
+      </div>
 
-  <p class="links">
-    <a href="./Stopnote/privacy-policy.html">Privacy Policy</a>
-    <a href="mailto:admin@respondeohq.com">Support &amp; Contact</a>
-  </p>
+      <div class="hero-shot">
+        <img src="./Stopnote/assets/01-arrival-notification.jpg" alt="Stopnote persistent arrival notification on Android lock screen showing pinned note, checklist items, Mark Done, and Navigate actions" data-zoom />
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div class="eyebrow">Built for Real Errands</div>
+        <h2>Fast, private geofencing without the bloat</h2>
+        <p class="section-sub">
+          Designed around how you actually run errands—from pulling into a parking garage to checking off the last item and heading to your next stop.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📍</div>
+          <h3>Battery-Friendly Geofencing</h3>
+          <p>Uses Android's built-in <code>GeofencingClient</code> with custom radii from 75 m to 5 km—no continuous GPS polling draining your battery.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🚪</div>
+          <h3>Arrive &amp; Leave Triggers</h3>
+          <p>Pop up your grocery list the moment you pull into the store, or remind yourself to grab a package right as you leave home.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">📝</div>
+          <h3>Pinned Notes + Checklists</h3>
+          <p>Keep gate codes, parking levels, or aisle tips pinned right above interactive, checkable items you can tap off on arrival.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔔</div>
+          <h3>Persistent Notifications</h3>
+          <p>Tapping an alert opens your checklist without wiping the reminder from your status bar until you tap Mark Done or swipe it away.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🧭</div>
+          <h3>Google Keep &amp; Next-Stop Chains</h3>
+          <p>Share checklists straight from Google Keep into Stopnote and attach a chained next destination for 1-tap turn-by-turn navigation.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔒</div>
+          <h3>100% Offline &amp; Local</h3>
+          <p>Your places, notes, and reminders stay in a private local database on your phone—no accounts, no cloud sync servers, and zero analytics.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="section-head">
+        <div class="eyebrow">App Tour</div>
+        <h2>See Stopnote in action</h2>
+        <p class="section-sub">Tap any screenshot to zoom in.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot-card">
+          <img src="./Stopnote/assets/01-arrival-notification.jpg" alt="Persistent arrival notification with context note and checklist" loading="lazy" data-zoom />
+          <figcaption>1. Persistent arrival alert with Mark Done &amp; Navigate</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./Stopnote/assets/02-checklist-sheet.jpg" alt="Interactive checklist bottom sheet with pinned note" loading="lazy" data-zoom />
+          <figcaption>2. Pinned context note &amp; interactive checklist sheet</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./Stopnote/assets/03-reminders-list.jpg" alt="Active reminders list with Arrive and Leave triggers" loading="lazy" data-zoom />
+          <figcaption>3. Clean Arrive &amp; Leave reminders overview</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./Stopnote/assets/04-places-map-picker.jpg" alt="Interactive map picker with 75m custom geofence circle" loading="lazy" data-zoom />
+          <figcaption>4. Interactive map picker with custom geofence radius</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./Stopnote/assets/05-keep-import-reminder.jpg" alt="Google Keep share import with trigger place and chained next stop" loading="lazy" data-zoom />
+          <figcaption>5. Import Google Keep lists &amp; chain your next stop</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./Stopnote/assets/06-private-fair-pro.jpg" alt="Stopnote Pro one-time purchase overview" loading="lazy" data-zoom />
+          <figcaption>6. Private by default with a fair one-time Pro unlock</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <div class="eyebrow">Simple &amp; Fair Pricing</div>
+        <h2>No subscriptions. No ads. Ever.</h2>
+        <p class="section-sub">
+          Start free with everything you need for your daily stops, or unlock Stopnote Pro once and keep it forever.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <span class="price-tag">Free Forever</span>
+          <p class="price-amount">$0 <span>no ads, no login</span></p>
+          <p class="price-desc">Full offline geofencing, notes, and checklists for your core places.</p>
+          <ul class="check-list">
+            <li>Up to 3 saved places with unlimited reminders at each</li>
+            <li>Arrive &amp; Leave triggers with custom geofence radii</li>
+            <li>Pinned context notes &amp; interactive checklists</li>
+            <li>Persistent notifications with 1-tap Mark Done</li>
+            <li>Voice capture &amp; share places from Google Maps</li>
+          </ul>
+        </div>
+
+        <div class="price-card pro">
+          <span class="price-tag">Stopnote Pro</span>
+          <p class="price-amount">$2.99 <span>one-time unlock (USD)</span></p>
+          <p class="price-desc">Pay once via Google Play Billing to unlock power-user tools across all your Android devices.</p>
+          <ul class="check-list">
+            <li>Unlimited Saved Places for every store, office, and errand stop</li>
+            <li>1-Tap Navigation &amp; Next-Stop Routing from places, reminders, and notifications</li>
+            <li>Google Keep Share Import &amp; Note Deep-Links</li>
+            <li>Offline JSON Backup &amp; Restore to move your data to any new phone</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="privacy-box">
+        <div>
+          <h2 style="margin-bottom: 0.25rem;">Your location history is nobody's business.</h2>
+          <p>
+            Stopnote has no backend servers, no advertising SDKs, and no analytics trackers. Read our
+            plain-English Privacy Policy to see every permission and optional network call explained.
+          </p>
+        </div>
+        <a class="btn-secondary" href="./Stopnote/privacy-policy.html">Read Privacy Policy &rarr;</a>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <strong>Respondeo, LLC</strong><br />
-    c/o Northwest Registered Agent LLC, 1500 N Grant St, Ste N, Denver, CO 80203, USA<br />
-    Contact: <a href="mailto:admin@respondeohq.com">admin@respondeohq.com</a>
+    <div class="wrap footer-inner">
+      <div class="footer-entity">
+        <strong>Respondeo, LLC</strong><br />
+        c/o Northwest Registered Agent LLC, 1500 N Grant St, Ste N, Denver, CO 80203, USA<br />
+        Support: <a href="mailto:admin@respondeohq.com">admin@respondeohq.com</a> &middot; Package: <code>com.respondeo.stopnote</code>
+      </div>
+      <div class="footer-links">
+        <a href="./Stopnote/privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:admin@respondeohq.com">Contact</a>
+        <a href="https://play.google.com/store/apps/details?id=com.respondeo.stopnote" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      var img = document.getElementById('lightbox-img');
+      document.querySelectorAll('[data-zoom]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          img.src = el.src;
+          img.alt = el.alt;
+          box.classList.add('open');
+        });
+      });
+      box.addEventListener('click', function () { box.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') box.classList.remove('open');
+      });
+    })();
+  </script>
 </body>
 </html>
