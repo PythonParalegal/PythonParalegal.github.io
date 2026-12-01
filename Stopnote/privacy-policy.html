@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopnote Privacy Policy — Respondeo, LLC</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+    h1, h2 { line-height: 1.25; }
+    .meta { opacity: 0.75; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .card {
+      border: 1px solid rgba(128,128,128,0.3);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(128,128,128,0.25);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <h1>Stopnote Privacy Policy</h1>
+  <p class="meta">
+    Effective Date: November 30, 2026 &middot;
+    Developer / Data Controller: <strong>Respondeo, LLC</strong> &middot;
+    Package: <code>com.respondeo.stopnote</code>
+  </p>
+
+  <div class="card">
+    <strong>Plain-English Summary:</strong> Stopnote is an offline-first location reminder app
+    published by Respondeo, LLC. We do not run backend servers, we do not require accounts, we do
+    not show ads, and we never sell or share your location history or reminders.
+  </div>
+
+  <h2>1. Data Controller</h2>
+  <p>
+    <strong>Respondeo, LLC</strong> is the developer and data controller for Stopnote
+    (<code>com.respondeo.stopnote</code>).<br />
+    Principal Office &amp; Registered Agent: Northwest Registered Agent LLC, 1500 N Grant St, Ste N,
+    Denver, CO 80203, USA.<br />
+    Contact Email: <a href="mailto:pythonparalegal@gmail.com">pythonparalegal@gmail.com</a>
+  </p>
+
+  <h2>2. Data Stored Locally on Your Device</h2>
+  <p>
+    All saved places (names, street addresses, latitude/longitude, and geofence radius), reminders,
+    freeform notes, and checklist items are stored strictly in a private local SQLite database on
+    your device. If you choose to export a JSON backup file, that file is written only to the
+    storage location you explicitly select via Android's system file picker.
+  </p>
+
+  <h2>3. Location Data &amp; Background Location Access</h2>
+  <p>
+    Stopnote requests foreground location (<code>ACCESS_FINE_LOCATION</code> and
+    <code>ACCESS_COARSE_LOCATION</code>) and background location
+    (<code>ACCESS_BACKGROUND_LOCATION</code>) exclusively to:
+  </p>
+  <ul>
+    <li>Center the map on your current position when saving a new place.</li>
+    <li>
+      Register OS-managed geofences via Google Play Services <code>GeofencingClient</code> so
+      arrival and departure reminders can notify you even when the app is closed or not in use.
+    </li>
+  </ul>
+  <p>
+    Stopnote does <strong>not</strong> run continuous GPS polling, does <strong>not</strong> log a
+    location history, and does <strong>not</strong> transmit your background location to any
+    developer-controlled server.
+  </p>
+
+  <h2>4. Optional Network Requests (Maps, Search &amp; Shared Links)</h2>
+  <p>
+    Stopnote has no proprietary cloud backend. Limited network requests occur only when you
+    actively use map or search features:
+  </p>
+  <ul>
+    <li>
+      <strong>Map Tiles (OpenFreeMap / OpenStreetMap):</strong> When the interactive map picker is
+      open, vector map tiles are fetched over HTTPS from OpenFreeMap.
+    </li>
+    <li>
+      <strong>Place &amp; Address Search (OpenStreetMap Photon &amp; Android Geocoder):</strong>
+      When you search for a business or address, your search query and—if available—approximate
+      device coordinates are sent ephemerally over HTTPS to <code>photon.komoot.io</code> and
+      Android's built-in Geocoder solely to rank nearby search results. Stopnote does not store or
+      log these queries on any server.
+    </li>
+    <li>
+      <strong>Shared Map Links:</strong> When you share a short map URL (such as
+      <code>maps.app.goo.gl</code>) into Stopnote, the app resolves the HTTPS redirect on-device to
+      read the place name and coordinates.
+    </li>
+  </ul>
+
+  <h2>5. Data Security &amp; Retention</h2>
+  <ul>
+    <li>
+      <strong>Encryption in Transit:</strong> All optional network requests (map tiles, Photon place
+      search, and shared map link resolution) are encrypted in transit using HTTPS / TLS.
+    </li>
+    <li>
+      <strong>Protection at Rest:</strong> Local app data (saved places, reminders, notes, and
+      checklists) is stored inside Android's private application sandbox, isolated from other apps
+      and protected at rest by Android's OS-level file-based encryption (FBE) and your device lock
+      screen.
+    </li>
+    <li>
+      <strong>Retention:</strong> Because Respondeo, LLC operates no user-data servers, we retain
+      zero copies of your reminders or location data. Optional Photon search requests are processed
+      ephemerally to return immediate results. On-device data remains on your phone only for as long
+      as you keep it in the app.
+    </li>
+  </ul>
+
+  <h2>6. In-App Purchases (Google Play Billing)</h2>
+  <p>
+    Optional one-time upgrades (<em>Stopnote Pro</em>) are processed entirely by Google Play
+    Billing. Respondeo, LLC never sees or stores your payment card details; Stopnote receives only
+    a purchase entitlement status from Google Play to unlock Pro features on your device.
+  </p>
+
+  <h2>7. Advertising, Analytics &amp; Third-Party Tracking</h2>
+  <p>
+    Stopnote contains <strong>zero</strong> third-party advertising SDKs, analytics SDKs, or crash
+    trackers.
+  </p>
+
+  <h2>8. Data Deletion</h2>
+  <p>
+    Because all reminders and saved places live locally on your device, you can delete individual
+    places or reminders at any time inside the app, clear app storage in Android Settings, or
+    uninstall Stopnote to permanently erase all local data.
+  </p>
+
+  <h2>9. Children's Privacy</h2>
+  <p>
+    Stopnote is a general-audience productivity utility and is not directed to children under 13.
+  </p>
+
+  <h2>10. Changes to This Policy</h2>
+  <p>
+    If future updates change how data is handled (for example, optional cloud sync), this policy
+    will be updated at this URL before those features ship.
+  </p>
+
+  <h2>11. Contact</h2>
+  <p>
+    Questions about privacy, data handling, or support?<br />
+    Email: <a href="mailto:pythonparalegal@gmail.com">pythonparalegal@gmail.com</a><br />
+    Website: <a href="https://pythonparalegal.github.io/">https://pythonparalegal.github.io/</a><br />
+    Mailing Address: Respondeo, LLC, c/o Northwest Registered Agent LLC, 1500 N Grant St, Ste N,
+    Denver, CO 80203, USA.
+  </p>
+
+  <footer>
+    &copy; 2026 Respondeo, LLC &middot; <a href="../">Back to Stopnote</a>
+  </footer>
+</body>
+</html>
