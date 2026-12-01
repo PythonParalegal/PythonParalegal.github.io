@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoRemind Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+    h1, h2 { line-height: 1.25; }
+    .meta { opacity: 0.75; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .card {
+      border: 1px solid rgba(128,128,128,0.3);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>GeoRemind Privacy Policy</h1>
+  <p class="meta">Effective Date: November 30, 2026 &middot; Package: <code>com.georemind.app</code></p>
+
+  <div class="card">
+    <strong>Plain-English Summary:</strong> GeoRemind is an offline-first location reminder app.
+    We do not run backend servers, we do not require accounts, we do not show ads, and we never
+    sell or share your location history or reminders.
+  </div>
+
+  <h2>1. Data Stored Locally on Your Device</h2>
+  <p>
+    All saved places (names, street addresses, latitude/longitude, and geofence radius), reminders,
+    freeform notes, and checklist items are stored strictly in a local SQLite database on your
+    device. If you choose to export a JSON backup file, that file is saved directly to the storage
+    location you select using Android's system file picker.
+  </p>
+
+  <h2>2. Location Data &amp; Background Location Access</h2>
+  <p>
+    GeoRemind requests foreground location (<code>ACCESS_FINE_LOCATION</code> and
+    <code>ACCESS_COARSE_LOCATION</code>) and background location
+    (<code>ACCESS_BACKGROUND_LOCATION</code>) exclusively to:
+  </p>
+  <ul>
+    <li>Center the map on your current position when saving a new place.</li>
+    <li>
+      Register OS-managed geofences via Google Play Services <code>GeofencingClient</code> so
+      arrival and departure reminders can notify you even when the app is closed or not in use.
+    </li>
+  </ul>
+  <p>
+    GeoRemind does <strong>not</strong> run continuous GPS polling, does <strong>not</strong> log a
+    location history, and does <strong>not</strong> transmit your background location to any
+    developer-controlled server.
+  </p>
+
+  <h2>3. Optional Network Requests (Maps, Search &amp; Shared Links)</h2>
+  <p>
+    GeoRemind has no proprietary cloud backend. Limited network requests occur only when you
+    actively use map or search features:
+  </p>
+  <ul>
+    <li>
+      <strong>Map Tiles (OpenFreeMap / OpenStreetMap):</strong> When the interactive map picker is
+      open, vector map tiles are fetched from OpenFreeMap.
+    </li>
+    <li>
+      <strong>Place &amp; Address Search (OpenStreetMap Photon &amp; Android Geocoder):</strong>
+      When you search for a business or address, your search query and—if available—approximate
+      device coordinates are sent ephemerally to <code>photon.komoot.io</code> and Android's
+      built-in Geocoder solely to rank nearby search results. These queries are not stored by
+      GeoRemind.
+    </li>
+    <li>
+      <strong>Shared Map Links:</strong> When you share a short map URL (such as
+      <code>maps.app.goo.gl</code>) into GeoRemind, the app resolves the redirect on-device to read
+      the place name and coordinates.
+    </li>
+  </ul>
+
+  <h2>4. In-App Purchases (Google Play Billing)</h2>
+  <p>
+    Optional one-time upgrades (<em>GeoRemind Pro</em>) are processed entirely by Google Play
+    Billing. GeoRemind never sees or stores your payment card details; it receives only a purchase
+    entitlement token from Google Play to unlock Pro features on your device.
+  </p>
+
+  <h2>5. Advertising, Analytics &amp; Third-Party Tracking</h2>
+  <p>
+    GeoRemind contains <strong>zero</strong> third-party advertising SDKs, analytics SDKs, or crash
+    trackers.
+  </p>
+
+  <h2>6. Data Deletion</h2>
+  <p>
+    Because all reminders and saved places live locally on your device, you can delete individual
+    places or reminders at any time inside the app, clear app storage in Android Settings, or
+    uninstall GeoRemind to permanently erase all local data.
+  </p>
+
+  <h2>7. Children's Privacy</h2>
+  <p>
+    GeoRemind is a general-audience productivity utility and is not directed to children under 13.
+  </p>
+
+  <h2>8. Changes to This Policy</h2>
+  <p>
+    If future updates change how data is handled (for example, optional cloud sync), this policy
+    will be updated here before those features ship.
+  </p>
+
+  <h2>9. Contact</h2>
+  <p>
+    Questions about privacy or support? Visit
+    <a href="https://pythonparalegal.github.io/">pythonparalegal.github.io</a>
+    or email <a href="mailto:lakingscrzy@gmail.com">lakingscrzy@gmail.com</a>.
+  </p>
+</body>
+</html>
